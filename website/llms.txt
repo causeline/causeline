@@ -26,6 +26,7 @@ Install:
 - [Install](https://causeline.dev/install/): first trace in five minutes, Spring Boot starter, dev profile, React SDK, Next.js, tests, and Python with Spring AI
 - [How it works](https://causeline.dev/how-it-works/): from the click to the insight; traceparent, Micrometer spans, the in-memory store, self-time rules, replay, security and load checks, and MCP for coding agents
 - [FAQ](https://causeline.dev/faq/): production safety, versions, OpenTelemetry, data capture and redaction, N+1 and slow SQL, Zipkin/Jaeger/APM comparison, Kafka and microservices, Spring AI, RAG and Python, security scanners, k6 and JMeter, coding agents over MCP
+- [About](https://causeline.dev/about/): what the project is, its principles, package links and who builds it
 - [Blog](https://causeline.dev/blog/): guides on debugging React and Spring Boot
   - [How to find N+1 queries in Spring Boot and fix them](https://causeline.dev/blog/find-n-plus-one-queries-spring-boot/)
   - [Trace a React click all the way to the SQL query](https://causeline.dev/blog/trace-react-click-to-sql-spring-boot/)
