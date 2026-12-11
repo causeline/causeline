@@ -385,6 +385,84 @@
       targets.forEach(function (t) { t.classList.add('is-in'); });
     }
 
+    // Open for work card. Comes up after 5 s or past the hero, steps aside while the developer section
+    // (which says the same) is on screen, and stays away for 14 days once closed, for good once used.
+    var card = document.getElementById('avail');
+    if (card) (function () {
+      var DISMISSED = 'causeline-avail-dismissed', USED = 'causeline-avail-used', SNOOZE = 14 * 864e5;
+      function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+      function set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } }
+      var at = Number(get(DISMISSED));
+      if (get(USED) || (at && Date.now() - at < SNOOZE)) return;
+      var wanted = false, devInView = false, shown = false, hideTimer = 0;
+      function sync() {
+        var on = wanted && !devInView;
+        if (on === shown) return;
+        shown = on;
+        clearTimeout(hideTimer);
+        if (on) {
+          card.hidden = false;
+          card.classList.remove('is-leaving');
+          void card.offsetWidth;
+          card.classList.add('is-open');
+        } else {
+          card.classList.add('is-leaving');
+          card.classList.remove('is-open');
+          card.style.transform = '';
+          hideTimer = setTimeout(function () { if (!shown) card.hidden = true; }, 340);
+        }
+      }
+      function appear() {
+        if (wanted) return;
+        wanted = true;
+        clearTimeout(timer);
+        window.removeEventListener('scroll', onScroll);
+        sync();
+      }
+      function dismiss(key) {
+        set(key, key === USED ? '1' : String(Date.now()));
+        wanted = false;
+        sync();
+      }
+      function onScroll() { if (window.scrollY > window.innerHeight * 0.6) appear(); }
+      var timer = setTimeout(appear, 5000);
+      window.addEventListener('scroll', onScroll, { passive: true });
+      card.querySelector('[data-avail-close]').addEventListener('click', function () { dismiss(DISMISSED); });
+      card.querySelectorAll('[data-avail-done]').forEach(function (a) { a.addEventListener('click', function () { dismiss(USED); }); });
+      document.addEventListener('keydown', function (e) { if (shown && e.key === 'Escape' && !e.defaultPrevented && !document.body.classList.contains('menu-open')) dismiss(DISMISSED); });
+      var dev = document.getElementById('developer');
+      if (dev && 'IntersectionObserver' in window) {
+        new IntersectionObserver(function (en) { devInView = en[0].isIntersecting; sync(); }, { threshold: 0.15 }).observe(dev);
+      }
+      // Phones: drag the sheet down to close it; let go early and it springs back.
+      var phone = window.matchMedia('(max-width: 639px)'), startY = null, lastY = 0, lastT = 0, speed = 0;
+      card.addEventListener('pointerdown', function (e) {
+        if (!phone.matches || e.pointerType === 'mouse' || e.target.closest('a, button')) return;
+        startY = lastY = e.clientY; lastT = e.timeStamp; speed = 0;
+        try { card.setPointerCapture(e.pointerId); } catch (err) { /* pointer already gone */ }
+        card.classList.add('is-dragging');
+      });
+      card.addEventListener('pointermove', function (e) {
+        if (startY === null) return;
+        var dy = e.clientY - startY;
+        // Upward pull meets resistance; downward follows the finger.
+        card.style.transform = 'translateY(' + (dy < 0 ? dy * 0.05 : dy) + 'px)';
+        var dt = e.timeStamp - lastT;
+        if (dt >= 8) speed = (e.clientY - lastY) / dt * 1000;
+        lastY = e.clientY; lastT = e.timeStamp;
+      });
+      function release(e) {
+        if (startY === null) return;
+        var dy = e.clientY - startY;
+        startY = null;
+        card.classList.remove('is-dragging');
+        if (dy > 70 || (dy > 24 && speed > 500)) dismiss(DISMISSED);
+        else card.style.transform = '';
+      }
+      card.addEventListener('pointerup', release);
+      card.addEventListener('pointercancel', release);
+    })();
+
     // A link like /#faq jumps before the web font loads; line it up again once it has.
     if (location.hash && document.fonts && document.fonts.ready && !document.querySelector('[data-stepper]')) {
       document.fonts.ready.then(function () {

@@ -56,8 +56,8 @@
 <meta name="twitter:image" content="https://causeline.dev/og.png">
 
 <link rel="preload" href="/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=20261103c">
-<script src="/main.js?v=20261103c"></script>
+<link rel="stylesheet" href="/styles.css?v=20261211a">
+<script src="/main.js?v=20261211a"></script>
 
 <script type="application/ld+json">
 {
@@ -457,5 +457,25 @@
     <p class="wordmark" aria-hidden="true">causeline</p>
   </div>
 </footer>
+
+<!-- Open for work: shown by main.js after a few seconds or past the hero. Without the script it stays hidden. -->
+<aside class="avail" id="avail" aria-label="Sudharma is open for consulting and freelance work" hidden>
+  <span class="avail-grab" aria-hidden="true"></span>
+  <div class="avail-head">
+    <p class="avail-kicker"><span class="avail-dot" aria-hidden="true"></span>Open for work</p>
+    <button type="button" class="avail-close" data-avail-close aria-label="Close"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+  </div>
+  <p class="avail-title">Taking on <em>consulting</em> &amp; freelance work</p>
+  <ul class="avail-offers">
+    <li>Spring Boot backends &amp; APIs</li>
+    <li>LLM / RAG features for your product</li>
+    <li>Full-stack MVPs, end to end</li>
+  </ul>
+  <p class="avail-terms">Short audits · Fixed-scope builds · Part-time retainers</p>
+  <div class="avail-actions">
+    <a class="btn" href="https://sudharmabg.vercel.app/#contact" rel="noopener" data-avail-done>Start a conversation</a>
+    <a class="avail-mail" href="mailto:bgsudharma1998@gmail.com" data-avail-done>Email me</a>
+  </div>
+</aside>
 </body>
 </html>

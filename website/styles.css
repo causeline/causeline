@@ -570,3 +570,55 @@ body.menu-open { overflow: hidden; }
 .post-list .more { display: inline-block; margin-top: 16px; color: var(--accent); font-weight: 600; }
 .post-list a:hover h2 { color: var(--accent); }
 @media (max-width: 800px) { .post-list { grid-template-columns: 1fr; } }
+
+/* Open for work card: slides up from the bottom right; a swipe-to-close bottom sheet on phones. */
+.avail {
+  position: fixed; z-index: 30; right: 24px; bottom: 24px; width: min(23rem, calc(100% - 48px));
+  padding: 22px 24px 24px; overflow: hidden;
+  background: rgba(11, 11, 11, 0.92); border: 1px solid var(--line); border-radius: 18px;
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.85), 0 0 40px -18px rgba(255, 106, 47, 0.4);
+  font-size: var(--step-small); line-height: 1.5;
+  transform: translateY(calc(100% + 40px)); opacity: 0;
+  transition: transform 420ms var(--ease-expo), opacity 300ms ease;
+}
+.avail::before { content: ""; position: absolute; inset: 0 24px auto; height: 1px; background: linear-gradient(90deg, transparent, rgba(255, 106, 47, 0.7), transparent); }
+.avail.is-open { transform: none; opacity: 1; }
+.avail.is-leaving { transition: transform 320ms cubic-bezier(0.5, 0, 0.75, 0), opacity 320ms ease; }
+.avail.is-dragging { transition: none; }
+.avail-grab { display: none; }
+.avail-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.avail-kicker { display: inline-flex; align-items: center; gap: 10px; margin-top: 6px; font: 500 12px/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; }
+.avail-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 rgba(255, 106, 47, 0.6); }
+.avail-close { display: grid; place-items: center; width: 36px; height: 36px; margin: -6px -10px 0 0; flex: none; border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; transition: background-color var(--t-hover) ease, color var(--t-hover) ease; }
+.avail-title { margin-top: 12px; font-size: 1.75rem; line-height: 1.08; font-weight: 700; letter-spacing: -0.03em; text-wrap: balance; }
+.avail-title em { font: italic 400 1.08em/1 var(--serif); letter-spacing: 0; color: var(--accent); }
+.avail-offers { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; color: var(--ink-2); }
+.avail-offers li { position: relative; padding-left: 26px; }
+.avail-offers li::before { content: ""; position: absolute; left: 2px; top: 0.35em; width: 11px; height: 6px; border: solid var(--accent); border-width: 0 0 1.6px 1.6px; transform: rotate(-45deg); }
+.avail-terms { margin-top: 16px; font: 11px/1.6 var(--mono); letter-spacing: 0.04em; color: var(--muted); }
+.avail-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 20px; }
+.avail-actions .btn { min-height: 46px; padding: 0 20px; font-size: var(--step-small); border-radius: 999px; }
+.avail-mail { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); text-underline-offset: 0.22em; transition: color var(--t-hover) ease; }
+@media (hover: hover) and (pointer: fine) {
+  .avail-close:hover { background: var(--panel-2); color: var(--ink); }
+  .avail-mail:hover { color: var(--accent); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .avail.is-open .avail-dot { animation: avail-pulse 2.2s ease-out infinite; }
+}
+@keyframes avail-pulse { 70% { box-shadow: 0 0 0 9px rgba(255, 106, 47, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 106, 47, 0); } }
+@media (prefers-reduced-motion: reduce) { .avail, .avail.is-leaving { transition: opacity 200ms ease; transform: none; } }
+@media (max-width: 639px) {
+  .avail {
+    left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right));
+    bottom: calc(12px + env(safe-area-inset-bottom)); width: auto; padding: 10px 20px 20px; touch-action: pan-x;
+  }
+  .avail-grab { display: block; width: 40px; height: 4px; margin: 0 auto 6px; border-radius: 4px; background: #333; }
+  .avail-close { width: 44px; height: 44px; }
+  .avail-title { font-size: 1.6rem; margin-top: 8px; }
+  .avail-offers { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .avail-offers li { padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: rgba(0, 0, 0, 0.5); font-size: 12px; color: var(--ink); }
+  .avail-offers li::before { display: none; }
+}
+.menu-open .avail { visibility: hidden; }
